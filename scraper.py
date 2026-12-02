@@ -9,6 +9,7 @@ Sources:
 
 """
 
+import csv
 import requests
 from bs4 import BeautifulSoup
 from datetime import date as date_t
@@ -99,3 +100,14 @@ if __name__ == '__main__':
         print("No postings found")
     else:
         print(f"Found {len(postings)} postings")
+
+    # Export postings
+    filename = 'out/postings.csv'
+    with open(filter_keyword, 'w', newline='') as csv_file:
+        fields = ['title', 'company', 'location', 'date', 'apply_url']
+        writer = csv.DictWriter(csv_file, delimiter=',', quotechar='\"', fieldnames=fields)
+        writer.writeheader()
+        for posting in postings:
+            writer.writerow(posting.__dict__)
+
+    print("Saved postings to", filename)

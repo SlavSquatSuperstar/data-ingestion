@@ -4,6 +4,9 @@
 # macOS Files
 .DS_Store
 
+# Output Files
+out/
+
 # Python Files
 .venv
 *.pyc
