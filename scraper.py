@@ -56,6 +56,46 @@ def get_posting(card) -> Posting:
     return Posting(title, company, location, date, apply_url)
 
 
+def export_postings(results: list[Posting], keyword: str):
+    if keyword == '':
+        filename = 'out/all.csv'
+    else:
+        filename = f'out/{keyword.lower()}.csv'
+
+    with open(filename, 'w', newline='') as csv_file:
+        fields = ['title', 'company', 'location', 'date', 'apply_url']
+        writer = csv.DictWriter(csv_file, delimiter=',', quotechar='\"', fieldnames=fields)
+        writer.writeheader()
+        for posting in results:
+            writer.writerow(posting.__dict__)
+
+    print("Saved postings to", filename)
+
+
+def filter_postings(keyword: str) -> list[Posting]:
+    if keyword != '':
+        print(f"Listing all postings for \"{keyword}\":\n")
+        # Find titles and get their ancestor card-contents
+        contains_ignore_case = lambda text: keyword.lower() in text.lower()
+        titles = container.find_all(class_='title', string=contains_ignore_case)
+        cards = [title_elem.parent.parent.parent for title_elem in titles]
+    else:
+        print("Listing all postings:")
+        # Get all cards
+        cards = container.find_all(class_='card-content')  # Get elements by class
+
+    # Create postings
+    results = [get_posting(card) for card in cards]
+    for posting in results:
+        print(posting, "\n")
+
+    if len(results) == 0:
+        print("No postings found")
+    else:
+        print(f"Found {len(results)} postings")
+    return results
+
+
 if __name__ == '__main__':
     path = 'fake-jobs'
     url = f'https://realpython.github.io/{path}/'
@@ -103,36 +143,10 @@ if __name__ == '__main__':
         print("No content found")
         exit(1)
 
-    filter_keyword = input('Filter jobs by title: ')
-    # filter_keyword = 'Python'
-    if len(filter_keyword) != 0:
-        print(f"Listing all postings for \"{filter_keyword}\":\n")
-        # Find titles and get their ancestor card-contents
-        contains_ignore_case = lambda text: filter_keyword.lower() in text.lower()
-        titles = container.find_all(class_='title', string=contains_ignore_case)
-        cards = [title_elem.parent.parent.parent for title_elem in titles]
-    else:
-        print("Listing all postings:")
-        # Get all cards
-        cards = container.find_all(class_='card-content')  # Get elements by class
+    filter_keywords = input('Filter jobs by title (comma-separated): ').split(",")
+    # filter_keywords = ['Python']
 
-    # Create and print postings
-    postings = [get_posting(card) for card in cards]
-    for posting in postings:
-        print(posting, "\n")
-
-    if len(postings) == 0:
-        print("No postings found")
-    else:
-        print(f"Found {len(postings)} postings")
-
-    # Export postings
-    filename = 'out/postings.csv'
-    with open(filter_keyword, 'w', newline='') as csv_file:
-        fields = ['title', 'company', 'location', 'date', 'apply_url']
-        writer = csv.DictWriter(csv_file, delimiter=',', quotechar='\"', fieldnames=fields)
-        writer.writeheader()
-        for posting in postings:
-            writer.writerow(posting.__dict__)
-
-    print("Saved postings to", filename)
+    for keyword in filter_keywords:
+        filter_keyword = keyword.strip()
+        postings = filter_postings(filter_keyword)
+        export_postings(postings, filter_keyword)
