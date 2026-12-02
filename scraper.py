@@ -13,6 +13,7 @@ import csv
 import requests
 from bs4 import BeautifulSoup
 from datetime import date as date_t
+from pathlib import Path
 
 
 # https://realpython.github.io/fake-jobs/
@@ -56,29 +57,53 @@ def get_posting(card) -> Posting:
 
 
 if __name__ == '__main__':
-    # Fetch url
-    try:
-        url = 'https://realpython.github.io/fake-jobs/'
-        print("Parsing url", url)
-        response = requests.get(url)  # GET request
-    except requests.exceptions.ConnectionError:
-        print("Could not resolve URL")  # No internet or invalid url
-        exit(1)
+    path = 'fake-jobs'
+    url = f'https://realpython.github.io/{path}/'
+    print("Parsing URL", url)
 
-    # Check status code
-    if response.status_code == 200:
-        parser = BeautifulSoup(response.content, 'html.parser')  # Parse the raw bytes
-        print(f"Received page {parser.title.string}")
-    else:
-        print("Response returned an error")
-        exit(1)
+    # Check cache
+    cache_path = Path(f'cache/{path}.html')
+    content = None
+    if cache_path.exists():
+        use_cache = input("Use cached entry? [Y/n] ")
+        if use_cache == '' or use_cache.lower() == 'y':
+            # Use cache
+            with cache_path.open('r') as f:
+                content = f.read()
+        else:
+            # Clear cache
+            print("Cleared cache")
+            cache_path.unlink(missing_ok=True)
 
+    # Fetch URL
+    if content is None:
+        try:
+            response = requests.get(url)  # GET request
+        except requests.exceptions.ConnectionError:
+            print("Could not resolve URL")  # No internet or invalid URL
+            exit(1)
+
+        # Check status code
+        if response.status_code == 200:
+            content = response.content
+
+            # Save to cache
+            with cache_path.open('w') as f:
+                f.write(response.text)
+            print(f"Cached page at {cache_path}")
+        else:
+            print("Response returned an error")
+            exit(1)
+
+    # Parse the page
+    parser = BeautifulSoup(content, 'html.parser')  # Parse the raw bytes
+    print(f"Fetched page {parser.title.string}")
     container = parser.find(id='ResultsContainer')  # Get element by id
     if container is None:
         print("No content found")
         exit(1)
 
-    filter_keyword = input('Filter jobs by title: ').lower()
+    filter_keyword = input('Filter jobs by title: ')
     # filter_keyword = 'Python'
     if len(filter_keyword) != 0:
         print(f"Listing all postings for \"{filter_keyword}\":\n")
