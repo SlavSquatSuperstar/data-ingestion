@@ -58,18 +58,19 @@ def get_posting(card) -> Posting:
 
 def export_postings(results: list[Posting], keyword: str):
     if keyword == '':
-        filename = 'out/all.csv'
+        filename = 'all'
     else:
-        filename = f'out/{keyword.lower()}.csv'
+        filename = keyword.lower()
 
-    with open(filename, 'w', newline='') as csv_file:
+    csv_path = f'../out/{filename}.csv'
+    with open(csv_path, 'w', newline='') as csv_file:
         fields = ['title', 'company', 'location', 'date', 'apply_url']
         writer = csv.DictWriter(csv_file, delimiter=',', quotechar='\"', fieldnames=fields)
         writer.writeheader()
         for posting in results:
             writer.writerow(posting.__dict__)
 
-    print("Saved postings to", filename)
+    print("Saved postings to", csv_path)
 
 
 def filter_postings(keyword: str) -> list[Posting]:
@@ -102,7 +103,7 @@ if __name__ == '__main__':
     print("Parsing URL", url)
 
     # Check cache
-    cache_path = Path(f'cache/{path}.html')
+    cache_path = Path(f'../cache/{path}.html')
     content = None
     if cache_path.exists():
         use_cache = input("Use cached entry? [Y/n] ")
