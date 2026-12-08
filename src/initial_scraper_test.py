@@ -1,6 +1,8 @@
 """
 Checks the level of scraping protection a webpage has.
 
+Usage: ``python3 initial_scraper_test.py``
+
 Sources:
 
 - https://www.scrapingbee.com/blog/web-scraping-without-getting-blocked/

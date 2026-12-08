@@ -1,6 +1,8 @@
 """
 Automated web scraper for fake job postings.
 
+Usage: ``python3 job_scraper.py``
+
 Sources:
 
 - https://realpython.com/beautiful-soup-web-scraper-python/
