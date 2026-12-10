@@ -24,7 +24,7 @@ if __name__ == '__main__':
         'author', 'author.steamid', 'author.num_reviews', 'author.playtime_at_review',
     ]
     reviews_df = pd.DataFrame(columns=df_columns)
-    reviews_csv_path = Path(OUTPUT_FOLDER, 'steam/reviews_helpful_first_20.csv')
+    reviews_csv_path = Path(OUTPUT_FOLDER, 'steam/reviews_helpful_first_100.csv')
 
     get_steamid = lambda rec: rec.get('steamid')
     get_numreviews = lambda rec: rec.get('num_reviews')
@@ -64,6 +64,11 @@ if __name__ == '__main__':
                 save_json_to_cache(json_data, cache_path)
 
         if json_data is not None:
+            # Check if reviews present
+            has_reviews = json_data['response']['query_summary']['num_reviews'] > 0
+            if not has_reviews:
+                continue
+
             response_reviews = json_data['response']['reviews']
             new_reviews_df = pd.DataFrame(response_reviews[:100], columns=df_columns)
             new_reviews_df['author.steamid'] = new_reviews_df['author'].apply(get_steamid)
