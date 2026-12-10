@@ -64,6 +64,7 @@ if __name__ == '__main__':
     max_appid = 1_000_000
 
     csv_path = Path(OUTPUT_FOLDER, 'steam/apps.csv')
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
     apps_df = pd.DataFrame(columns=['appid', 'name'])
 
     # No need to rate limit since parsing takes a while

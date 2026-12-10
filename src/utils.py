@@ -73,6 +73,7 @@ def save_html_to_cache(html: str, path_in_cache: str):
     :return: The parser, or None if the file does not exist
     """
     cache_path = Path(CACHE_FOLDER, path_in_cache)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
     with cache_path.open('r') as f:
         f.write(html)
         print("Saved HTML to", cache_path)
