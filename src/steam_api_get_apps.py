@@ -10,6 +10,7 @@ Sources:
 Usage: ``python3 steam_api_get_apps.py``
 """
 
+import pandas as pd
 from utils import *
 
 HEADERS = {
@@ -62,6 +63,9 @@ if __name__ == '__main__':
     last_appid = 0
     max_appid = 1_000_000
 
+    csv_path = Path(OUTPUT_FOLDER, 'steam/apps.csv')
+    apps_df = pd.DataFrame(columns=['appid', 'name'])
+
     # No need to rate limit since parsing takes a while
     while last_appid <= max_appid:
         response_json = get_app_list(last_appid)
@@ -69,5 +73,13 @@ if __name__ == '__main__':
             break
 
         new_last_app_id = response_json['response']['last_appid']
-        print(f"Got apps between {last_appid} and {new_last_app_id}")
+        response_apps = response_json['response']['apps']
+        print(f"Got {len(response_apps)} apps between {last_appid} and {new_last_app_id}")
         last_appid = new_last_app_id
+
+        # Save app IDs and names to CSV
+        new_apps_df = pd.DataFrame(response_apps, columns=['appid', 'name'])
+        apps_df = pd.concat([apps_df, new_apps_df], ignore_index=True)
+
+    apps_df.to_csv(csv_path, index=False)
+
