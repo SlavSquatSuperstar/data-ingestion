@@ -65,7 +65,8 @@ if __name__ == '__main__':
 
     csv_path = Path(OUTPUT_FOLDER, 'steam/apps.csv')
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    apps_df = pd.DataFrame(columns=['appid', 'name'])
+    df_columns = ['appid', 'name']
+    apps_df = pd.DataFrame(columns=df_columns)
 
     # No need to rate limit since parsing takes a while
     while last_appid <= max_appid:
@@ -78,9 +79,10 @@ if __name__ == '__main__':
         print(f"Got {len(response_apps)} apps between {last_appid} and {new_last_app_id}")
         last_appid = new_last_app_id
 
-        # Save app IDs and names to CSV
-        new_apps_df = pd.DataFrame(response_apps, columns=['appid', 'name'])
+        new_apps_df = pd.DataFrame(response_apps, columns=df_columns)
         apps_df = pd.concat([apps_df, new_apps_df], ignore_index=True)
 
+    # Save app IDs and names to CSV
+    print(f"Saved apps list to {csv_path}")
     apps_df.to_csv(csv_path, index=False)
 
