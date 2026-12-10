@@ -18,6 +18,7 @@ from typing import Any
 load_dotenv()
 
 CACHE_FOLDER = os.getenv('CACHE_FOLDER', '../cache')
+OUTPUT_FOLDER = os.getenv('OUTPUT_FOLDER', '../out')
 
 
 def _get_timeout(default: int) -> int:
