@@ -1,0 +1,2 @@
+*.csv
+!steam/apps_first_100.csv

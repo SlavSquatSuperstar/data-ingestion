@@ -9,7 +9,6 @@
 
 # Output Files
 cache/
-out/
 
 # Python Files
 .venv
