@@ -31,6 +31,7 @@ Automated data ingestion pipeline for sentiment detection.
 - (Recommended) Create a Python virtual environment: `python3 -m venv .venv`
 - (Recommended) Activate the virtual environment: `source .venv/bin/activate`
 - Install the required dependencies `pip3 install -r requirements.txt`
+- Copy the **.env.blank** file to **.env** and enter any secret keys (do not share secret keys!)
 
 ## Documentation
 
