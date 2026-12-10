@@ -4,6 +4,9 @@
 # IDE Files
 .idea
 
+# Input Files
+in/
+
 # macOS Files
 .DS_Store
 

@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 CACHE_FOLDER = os.getenv('CACHE_FOLDER', '../cache')
+INPUT_FOLDER = os.getenv('INPUT_FOLDER', '../input')
 OUTPUT_FOLDER = os.getenv('OUTPUT_FOLDER', '../out')
 
 def _get_timeout(default: int) -> int:
