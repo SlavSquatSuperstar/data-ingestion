@@ -6,30 +6,12 @@ Usage: ``from utils import *``
 """
 
 import json
-import os
 import requests
 from bs4 import BeautifulSoup
-from dotenv import load_dotenv
+from env import *
 from requests import Response
 from pathlib import Path
 from typing import Any
-
-# Load environment variables
-load_dotenv()
-
-CACHE_FOLDER = os.getenv('CACHE_FOLDER', '../cache')
-OUTPUT_FOLDER = os.getenv('OUTPUT_FOLDER', '../out')
-
-
-def _get_timeout(default: int) -> int:
-    timeout = os.getenv('TIMEOUT_SECS', default)
-    if type(timeout) == str and timeout.isdigit():
-        return int(timeout)
-    else:
-        return default
-
-
-TIMEOUT_SECONDS = _get_timeout(5)
 
 
 def exists_in_cache(path_in_cache: str) -> bool:
