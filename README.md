@@ -32,6 +32,8 @@ Automated data ingestion pipeline for sentiment detection.
 - (Recommended) Activate the virtual environment: `source .venv/bin/activate`
 - Install the required dependencies `pip3 install -r requirements.txt`
 - Copy the **.env.blank** file to **.env** and enter any secret keys (do not share secret keys!)
+  - You will need a [Steam Web API key](https://steamcommunity.com/dev/apikey) to run **steam_api_get_apps.py**
+  - You will need to enter a [product category](https://amazon-reviews-2023.github.io/) to run **amazon_reviews.py**
 
 ## Documentation
 
