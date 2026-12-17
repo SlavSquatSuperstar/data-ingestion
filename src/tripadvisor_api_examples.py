@@ -10,7 +10,7 @@ if __name__ == '__main__':
         'X-API-Key': 'YOUR_API_KEY'
     }
 
-    # Searching first 20 pizza restaurants in NY
+    # Search the first 20 pizza restaurants in NY
     keyword = "pizza"
     location = "New York"
     size = 20
@@ -48,6 +48,7 @@ if __name__ == '__main__':
     for loc in response['data']:
         locations.append((loc['names'][0]['value'], loc['id']))
 
+    # Collect reviews for all locations returned
     reviews = []
     for name, id in locations:
         url = f"https://terra.tripadvisor.com/api/locations/{id}/reviews"
@@ -77,10 +78,24 @@ if __name__ == '__main__':
                     ]
                 },
             ],
+            'pagination': {
+                'page': 1,
+                'size': 20,
+                'total_elements': 1000,
+                'total_pages': 50,
+            },
         }
 
         # Sample response
         print(f"Reviews for {name} ({id}):")
         for rev in response['data']:
             ts = datetime.fromtimestamp(rev['publish_ts']).isoformat()
+            reviews.append((rev['id'], rev['rating'], rev['publish_ts'], rev['text'][0]['value']))
             print(f"- ({rev['rating']}/5) ({ts}) {rev['text'][0]['value']}")
+
+        # Count reviews returned vs available
+        print(f"- {len(response['data'])} reviews for this location processed out of {response['pagination']['total_elements']} available")
+
+    # Count total locations and reviews processed
+    print(f"{len(locations)} locations processed")
+    print(f"{len(reviews)} total reviews processed")
