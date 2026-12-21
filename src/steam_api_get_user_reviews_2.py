@@ -111,7 +111,7 @@ if __name__ == '__main__':
     df_columns.remove('author')
 
     # Save review data to CSV
-    reviews_csv_path = Path(OUTPUT_FOLDER, f"steam/reviews_{appid}_recent_{day_range}_days.csv")
+    reviews_csv_path = get_output_path(f"steam/reviews_{appid}_recent_{day_range}_days.csv")
     print(f"Gathered {len(reviews_df)} reviews out of {total_reviews} available")
     print(f"Saved user reviews to {reviews_csv_path}")
     reviews_df.to_csv(reviews_csv_path, index=False, columns=df_columns)

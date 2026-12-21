@@ -91,6 +91,7 @@ def save_json_to_cache(json_object: dict[str, Any], path_in_cache: str, indent: 
     :param indent: The number of spaces per indent (default 4)
     """
     cache_path = Path(CACHE_FOLDER, path_in_cache)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
     with cache_path.open('w') as f:
         json.dump(json_object, f, indent=indent)
         print("Saved JSON to", cache_path)
@@ -156,3 +157,16 @@ def get_response_json(response: Response) -> dict | None:
     except json.decoder.JSONDecodeError:
         print("Response does not contain valid JSON")
         return None
+
+
+def get_output_path(path_in_output: str) -> Path:
+    """
+    Create a path inside the output directory, ensuring parent directories
+    exist.
+    :param path_in_output: The path inside the output directory, including
+    file extensions
+    :return: The full output path
+    """
+    path = Path(OUTPUT_FOLDER, path_in_output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
